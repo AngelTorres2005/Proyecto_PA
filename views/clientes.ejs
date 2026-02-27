@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/main.css">
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Clientes</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" class="navbar-margin"
+        style="background-color: #ffa9c5 !important;margin-bottom: 20px;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/login">Papeleria Abby</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="clientes">Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="productos">Productos</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Mas opciones
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="usuarios">Usuarios</a></li>
+                            <li><a class="dropdown-item" href="nueva_venta">Nueva venta</a></li>
+                            <li><a class="dropdown-item" href="corte">Corte del dia</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    </nav>
+    <div class="container-md">
+        <input type="text" placeholder="Buscar por nombre, rfc, id..." id="inputBusqueda">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#miModal">Agregar</button>
+    </div>
+    <div class="container-md">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">RFC</th>
+                    <th scope="col">Telefono</th>
+                    <th scope="col">Email</th>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider" id="tabla-clientes">
+                <tr>
+                    <th scope="row">1</th>
+                    <td>Mark</td>
+                    <td>Otto</td>
+                    <td>@mdo</td>
+                </tr>
+                <tr>
+                    <th scope="row">2</th>
+                    <td>Jacob</td>
+                    <td>Thornton</td>
+                    <td>@fat</td>
+                </tr>
+                <tr>
+                    <th scope="row">3</th>
+                    <td colspan="2">Larry the Bird</td>
+                    <td>@twitter</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="modal fade" id="miModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #ffa9c5; color: white;">
+                    <h5 class="modal-title" id="exampleModalLabel fw-bold">✨ Agregar Nuevo Cliente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="row g-3 p-3" action="/guardarCliente" method="POST">
+
+                        <div class="col-md-7">
+                            <label for="nombre" class="form-label fw-semibold">Nombre del Cliente</label>
+                            <input type="text" class="form-control" id="nombre" placeholder="Ej. Gloria Martínez"
+                                name="txtNombreCliente" maxlength="100" required>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label for="RFC" class="form-label fw-semibold">RFC</label>
+                            <input type="text" class="form-control" id="RFC" placeholder="TITU796715SR4"
+                                name="txtRfcCliente" maxlength="13" required style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="telefono" class="form-label fw-semibold">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefono" placeholder="8444596060"
+                                name="txtTelefono" maxlength="15">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-semibold">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email" placeholder="gloria@ejemplo.com"
+                                name="txtEmail" maxlength="100">
+                        </div>
+
+                        <div class="col-12 mt-4 d-flex justify-content-end gap-2">
+                            <button type="reset" class="btn btn-outline-secondary">Limpiar Campos</button>
+                            <button type="submit" class="btn btn-primary"
+                                style="background-color: #ffa9c5; border-color: #ffa9c5;">
+                                Guardar Cliente
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalEditar" tabindex="-1" aria-labelledby="modalEditarLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="modalEditar">📝 Editar Datos del Cliente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEditarCliente" class="row g-3 p-2" action="/actualizarCliente" method="POST">
+
+                        <input type="hidden" id="edit_id" name="idCliente">
+
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold">Nombre Completo</label>
+                            <input type="text" class="form-control" id="edit_nombre" name="nombre" required>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold">RFC</label>
+                            <input type="text" class="form-control" id="edit_rfc" name="rfc" required
+                                style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Teléfono</label>
+                            <input type="tel" class="form-control" id="edit_telefono" name="telefono">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="edit_email" name="email">
+                        </div>
+
+                        <div class="col-12 text-end mt-4">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-warning fw-bold">Actualizar Cliente</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/clientes.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const mensaje = urlParams.get('msg');
+
+        if (status === 'success') {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Guardado!',
+                text: 'El cliente se registró correctamente.',
+                confirmButtonColor: '#ffa9c5'
+            });
+        } else if (status === 'error') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Ups... algo falló',
+                text: mensaje || 'Hubo un problema con la base de datos.',
+                confirmButtonColor: '#d33'
+            });
+        } else if (status === 'actualizado') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Cliente actualizado con exito',
+                text: mensaje || 'Cliente se actualizo con exito en la base de datos',
+                confirmButtonColor: '#ffa9c5'
+            });
+        } else if (status === 'noActualizado') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Ups... algo falló',
+                text: mensaje || 'Hubo un problema al actualizar en la base de datos.',
+                confirmButtonColor: '#d33'
+            });
+        } else if (status === 'eliminado') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Producto eliminado con exito',
+                text: mensaje || 'Cliente eliminado con exito de la base de datos.',
+                confirmButtonColor: '#d33'
+            });
+        } else if (status === 'noEliminado') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Ups... algo falló',
+                text: mensaje || 'Hubo un problema al eliminar en la base de datos.',
+                confirmButtonColor: '#d33'
+            });
+        }
+        if (status) {
+            window.history.replaceState({}, document.title, "/clientes");
+        }
+    </script>
+</body>
+
+</html>

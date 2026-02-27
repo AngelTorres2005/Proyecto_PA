@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/main.css">
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="/js/corte.js"></script>
+    <title>corte del dia</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" class="navbar-margin"
+        style="background-color: #ffa9c5 !important;margin-bottom: 20px;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/login">Papeleria Abby</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="clientes">Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="productos">Productos</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Mas opciones
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="usuarios">Usuarios</a></li>
+                            <li><a class="dropdown-item" href="nueva_venta">Nueva venta</a></li>
+                            <li><a class="dropdown-item" href="corte">Corte del dia</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div style="width: 80%; margin: auto;">
+        <canvas id="graficaVentas"></canvas>
+    </div>
+    <div class="d-flex justify-content-center mt-3">
+        <button onclick="generarCorte()" type="button" class="btn btn-primary btn-lg" id="btnGenerarCorte"
+            style="background-color: #ffa9c5; border-color: #ffa9c5; color: white;">
+            Generar corte del día
+        </button>
+    </div>
+    
+</body>
+
+</html>

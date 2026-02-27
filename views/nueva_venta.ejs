@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/main.css">
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="/js/nuevaVenta.js"></script>
+    <title>Nueva venta</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" class="navbar-margin"
+        style="background-color: #ffa9c5 !important;margin-bottom: 20px;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/login">Papeleria Abby</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="clientes">Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="productos">Productos</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Mas opciones
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="usuarios">Usuarios</a></li>
+                            <li><a class="dropdown-item" href="nueva_venta">Nueva venta</a></li>
+                            <li><a class="dropdown-item" href="corte">Corte del dia</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid mt-3">
+        <div class="row">
+            <div class="col-md-8 border-end">
+                <h4 class="fw-bold mb-3">🔍 Catálogo de Productos</h4>
+                <input type="text" id="inputBusqueda" class="form-control mb-3"
+                    placeholder="Buscar por nombre, descripcion o ID...">
+
+                <div class="table-responsive" style="max-height: 65vh; overflow-y: auto;">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Descripción</th>
+                                <th>Stock</th>
+                                <th>Precio</th>
+                                <th class="text-center">Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-catalogo-venta">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-4 bg-light p-3 border rounded shadow-sm">
+                <h4 class="fw-bold mb-3">🛒 Venta Actual</h4>
+                <div id="contenedor-carrito" style="min-height: 50vh; max-height: 50vh; overflow-y: auto;">
+                    <table class="table table-sm align-middle">
+                        <tbody id="lista-carrito">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="border-top mt-3 pt-3">
+                    <div class="d-flex justify-content-between h4">
+                        <span>Total:</span>
+                        <span class="fw-bold text-success" id="totalVenta">$0.00</span>
+                    </div>
+                    <button class="btn btn-primary w-100 py-2 mt-2 fw-bold" onclick="abrirModalPago()">
+                        FINALIZAR VENTA (F)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalPago" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Confirmar Pago</h5>
+
+                    <input type="hidden" id="usuario_actual_id" value="<%= idUsuario %>">
+                    <input type="hidden" id="nombreUsuario" value="<%= nombre %>">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">👤 Seleccionar Cliente</label>
+                        <select id="selectCliente" class="form-select">
+                            <option value="1">Público General</option>
+                        </select>
+                    </div>
+                    <h2 class="mb-4">Total a Pagar: <span id="totalModal">$0.00</span></h2>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label">Efectivo</label>
+                            <input type="number" id="pagoEfectivo" class="form-control form-control-lg" value="0">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Tarjeta</label>
+                            <input type="number" id="pagoTarjeta" class="form-control form-control-lg" value="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success w-100 py-2 fw-bold" onclick="guardarVentaFinal()">GUARDAR
+                        VENTA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const mensaje = urlParams.get('msg');
+
+        if (status === 'error') {
+            Swal.fire({
+                icon: 'error',
+                title: 'NO TIENES PERMISOS',
+                text: 'No tienes permisos para entrar a este sitio.',
+                confirmButtonColor: '#ffa9c5'
+            });
+        }
+    </script>
+</body>
+
+</html>

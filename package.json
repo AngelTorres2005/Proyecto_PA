@@ -1,0 +1,31 @@
+{
+  "name": "proyecto_pa",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "electron": "ELECTRON_DISABLE_SANDBOX=1 electron .",
+    "build": "electron-packager . PapeleriaAbby --platform=win32 --arch=x64 --overwrite --out=dist --prune=false"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bootstrap": "^5.3.8",
+    "ejs": "^3.1.10",
+    "electron": "^39.2.7",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "node": "^20.19.6",
+    "session": "^0.1.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "electron-builder": "^26.4.0",
+    "electron-packager": "^17.1.2",
+    "nodemon": "^3.1.11"
+  }
+}

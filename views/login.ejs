@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/main.css">
+    <script src="/js/funciones.js"></script>
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Login | Papelería Abby</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffa9c5 0%, #ffcad4 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-card {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .login-header span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            display: block;
+        }
+        .login-header small {
+            color: #777;
+        }
+        .form-control {
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+        }
+        .form-control:focus {
+            border-color: #ffa9c5;
+            box-shadow: 0 0 0 0.25 red rgba(255, 169, 197, 0.25);
+        }
+        .btn-primary {
+            background-color: #ffa9c5;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #f887ab;
+            transform: translateY(-1px);
+        }
+        .forgot-link {
+            text-decoration: none;
+            color: #777;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .forgot-link:hover {
+            color: #f887ab;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-header">
+            <span>Bienvenido</span>
+            <small>Ingresa tus credenciales para continuar</small>
+        </div>
+        <form action="/login" method="POST">
+            <div class="mb-3">
+                <label for="user" class="form-label">Usuario</label>
+                <input type="text" id="user" name="txtUsuario" class="form-control" placeholder="Usuario123" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label for="pass" class="form-label">Contraseña</label>
+                <input type="password" id="pass" name="txtPassword" class="form-control" placeholder="••••••••" required>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <a href="#" onclick="forgotPassword()" class="forgot-link">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="d-grid">
+                <input type="submit" class="btn btn-primary" value="Iniciar Sesión">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
